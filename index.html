@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пакет — как работят интернет базираните технологии</title>
+  <meta name="description" content="Интерактивно ръководство за интернет базираните технологии: пътят на една заявка, URL адреси, облак, скорост, протоколи и история на интернет." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231736ff%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23ff6b2c%27/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Golos+Text:wght@400;600&family=JetBrains+Mono:wght@500&display=swap&subset=cyrillic" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+</head>
+<body>
+  <!-- ============ НАВИГАЦИЯ ============ -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Пакет — начало"><span class="brand-dot"></span>пакет</a>
+    <nav class="nav-links" id="navLinks" aria-label="Основна навигация">
+      <a href="#tech">Технологии</a>
+      <a href="#journey">Пътят</a>
+      <a href="#url">URL</a>
+      <a href="#cloud">Облак</a>
+      <a href="#speed">Скорост</a>
+      <a href="#protocols">Протоколи</a>
+      <a href="#history">История</a>
+      <a href="#contact">Контакт</a>
+    </nav>
+    <span class="nav-ping mono" id="navPing" aria-hidden="true">мин. — ms</span>
+    <button class="menu-btn" id="menuBtn" aria-label="Отвори меню" aria-expanded="false">Меню</button>
+  </header>
+
+  <main id="top">
+    <!-- ============ НАЧАЛО: 3D ГЛОБУС ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <p class="label mono"><span class="blink"></span> Интернет базирани технологии</p>
+        <h1 class="hero-title">Интернетът е път.<br /><span class="hl">Последвай пакета.</span></h1>
+        <p class="lede">Всеки клип, съобщение и снимка пътуват през хиляди километри кабели за части от секундата. Тук ще видиш как става това и ще го пробваш сам.</p>
+        <div class="hero-actions">
+          <a class="btn btn-orange" href="#journey">Започни пътя <span>↓</span></a>
+          <a class="btn btn-ghost" href="#protocols">Направо към играта</a>
+        </div>
+      </div>
+      <div class="globe-col">
+        <div class="globe-wrap" id="globeWrap">
+          <canvas id="globe" aria-label="Интерактивен глобус: влачи, за да го завъртиш; кликни град или точка, за да изпратиш пакет"></canvas>
+          <div class="globe-labels" id="globeLabels" aria-hidden="true"></div>
+        </div>
+        <div class="globe-dock">
+          <div class="globe-card" id="globeCard" aria-live="polite">
+            <p class="gc-top mono"><span id="gcTag">Знаеш ли?</span><span id="packetCount">0 пакета</span></p>
+            <h3 id="gcTitle">Интернетът минава под морето</h3>
+            <p class="gc-route mono" id="lastRoute" hidden></p>
+            <p class="gc-text" id="gcText"></p>
+            <a class="src mono" id="gcSrc" target="_blank" rel="noopener"></a>
+          </div>
+          <div class="dock-cities">
+            <p class="dock-k mono">Изпрати пакет от София до:</p>
+            <div class="city-chips" id="cityChips" role="group" aria-label="Изпрати пакет до град"></div>
+          </div>
+          <p class="globe-hint mono">Влачи глобуса · кликни град или точка · „мин.“ = теоретичен минимум по оптичен кабел, истинският ping е по-голям</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ТЕХНОЛОГИИ ============ -->
+    <section class="tech section" id="tech">
+      <div class="sec-head">
+        <p class="label mono">01 / Какво е това</p>
+        <h2 class="h2">Шест технологии, които ползваш <span class="hl">всеки ден</span></h2>
+        <p class="sec-copy">Интернет базирани са технологиите, които работят, защото устройствата ни са свързани в мрежа. Кликни върху карта, за да видиш примери.</p>
+      </div>
+      <div class="tech-grid" id="techGrid"></div>
+    </section>
+
+    <!-- ============ ПЪТЯТ НА ЗАЯВКАТА (хоризонтален скрол) ============ -->
+    <section class="journey" id="journey">
+      <div class="journey-head">
+        <p class="label mono">02 / Пътят на една заявка</p>
+        <h2 class="h2">Какво става, когато напишеш адрес и натиснеш <span class="key">Enter</span></h2>
+        <div class="journey-meter mono" aria-hidden="true"><span>Изминало време</span><b id="msCounter">0 ms</b></div>
+      </div>
+      <div class="journey-track" id="journeyTrack">
+        <svg class="journey-svg" id="journeySvg" aria-hidden="true">
+          <path id="journeyPathBg" class="path-bg" />
+          <path id="journeyPath" class="path-fg" />
+          <g id="packetDot"><circle r="14" class="pk-halo" /><circle r="7" class="pk-core" /></g>
+        </svg>
+        <article class="stop" data-ms="0">
+          <span class="stop-num">01</span>
+          <div class="stop-ico">⌨</div>
+          <h3>Въвеждаш адреса</h3>
+          <p>Браузърът разчита адреса: протокол (https), име на сайта и път до страницата. Ако знае къде е сайтът от по-рано, пропуска следващата стъпка.</p>
+          <code class="term">&gt; https://paket.example/uroci?tema=dns</code>
+        </article>
+        <article class="stop" data-ms="22">
+          <span class="stop-num">02</span>
+          <div class="stop-ico">☏</div>
+          <h3>DNS превежда името</h3>
+          <p>Компютрите се намират по числа (IP адреси), не по имена. DNS е „телефонният указател“ на интернет: превежда името на сайта в адрес.</p>
+          <code class="term">dns  paket.example → 203.0.113.42</code>
+        </article>
+        <article class="stop" data-ms="64">
+          <span class="stop-num">03</span>
+          <div class="stop-ico">⇄</div>
+          <h3>Ръкостискане</h3>
+          <p>Браузърът и сървърът отварят връзка (TCP) и се договарят как да криптират данните (TLS). Оттук идва ключалката до адреса.</p>
+          <code class="term">tcp  SYN → SYN-ACK → ACK · tls ✓</code>
+        </article>
+        <article class="stop" data-ms="118">
+          <span class="stop-num">04</span>
+          <div class="stop-ico">▤</div>
+          <h3>Заявка до сървъра</h3>
+          <p>Браузърът пита: „Дай ми тази страница“. Сървърът може да провери база данни, да подготви съдържанието и да го изпрати обратно.</p>
+          <code class="term">GET /uroci?tema=dns HTTP/2</code>
+        </article>
+        <article class="stop" data-ms="186">
+          <span class="stop-num">05</span>
+          <div class="stop-ico">◧</div>
+          <h3>Отговор и рисуване</h3>
+          <p>Пристигат HTML, CSS и JavaScript. Браузърът ги сглобява и рисува страницата. Целият път често отнема по-малко от мигване.</p>
+          <code class="term">HTTP/2 200 OK · text/html</code>
+        </article>
+      </div>
+      <p class="journey-note mono">Времената са примерни. Реалните зависят от разстоянието, мрежата и сървъра.</p>
+    </section>
+
+    <!-- ============ URL АНАТОМИЯ ============ -->
+    <section class="url section" id="url">
+      <div class="sec-head">
+        <p class="label mono">03 / Анатомия на адреса</p>
+        <h2 class="h2">Разглоби един <span class="hl">URL адрес</span></h2>
+        <p class="sec-copy">Напиши или постави адрес. Ще го разделим на части и ще обясним всяка.</p>
+      </div>
+      <div class="url-box">
+        <div class="url-input">
+          <span class="url-lock" id="urlLock" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <input id="urlInput" type="text" spellcheck="false" autocomplete="off" value="https://www.uroci.paket.example:443/tema/dns?nivo=1&amp;ezik=bg#primer" aria-label="URL адрес" />
+        </div>
+        <div class="url-presets" role="group" aria-label="Примерни адреси">
+          <button type="button" data-url="https://www.uroci.paket.example:443/tema/dns?nivo=1&amp;ezik=bg#primer">Пълен пример</button>
+          <button type="button" data-url="http://magazin.example/produkti?kategoria=igri">Без ключалка (http)</button>
+          <button type="button" data-url="https://video.example/gledai?v=ab12cd&amp;t=90">Видео с време</button>
+        </div>
+        <div class="url-parts" id="urlParts" aria-live="polite"></div>
+        <div class="url-explain" id="urlExplain"></div>
+      </div>
+    </section>
+
+    <!-- ============ ОБЛАК ============ -->
+    <section class="cloud section" id="cloud">
+      <div class="sec-head">
+        <p class="label mono">04 / Облачни услуги</p>
+        <h2 class="h2">Кой за какво <span class="hl">отговаря?</span></h2>
+        <p class="sec-copy">„Облакът“ е чужд компютър, който наемаш през интернет. Избери модел и виж кои части поддържаш ти и кои доставчикът.</p>
+      </div>
+      <div class="cloud-ui">
+        <div class="cloud-tabs" role="tablist" aria-label="Облачен модел">
+          <button role="tab" type="button" data-model="onprem" aria-selected="true">Собствен сървър</button>
+          <button role="tab" type="button" data-model="iaas" aria-selected="false">IaaS</button>
+          <button role="tab" type="button" data-model="paas" aria-selected="false">PaaS</button>
+          <button role="tab" type="button" data-model="saas" aria-selected="false">SaaS</button>
+        </div>
+        <div class="cloud-body">
+          <ol class="stack" id="stack"></ol>
+          <div class="cloud-info">
+            <div class="legend mono"><span><i class="you"></i> Ти</span><span><i class="prov"></i> Доставчикът</span></div>
+            <h3 id="cloudTitle"></h3>
+            <p id="cloudText"></p>
+            <p class="pizza" id="cloudPizza"></p>
+            <p class="cloud-ex mono" id="cloudEx"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ СКОРОСТ ============ -->
+    <section class="speed section" id="speed">
+      <div class="sec-head">
+        <p class="label mono">05 / Скорост</p>
+        <h2 class="h2">За колко време <span class="hl">се сваля?</span></h2>
+        <p class="sec-copy">Избери файл или дръпни плъзгача. Пускаме едно и също сваляне по четири различни връзки едновременно – и по твоята.</p>
+      </div>
+      <div class="speed-ui">
+        <div class="files" role="group" aria-label="Файл">
+          <button type="button" data-mb="5" class="active">Снимка<small>5 MB</small></button>
+          <button type="button" data-mb="8">Песен<small>8 MB</small></button>
+          <button type="button" data-mb="1500">Филм HD<small>1,5 GB</small></button>
+          <button type="button" data-mb="80000">Игра<small>80 GB</small></button>
+        </div>
+        <label class="size-range">
+          <span class="mono">Размер: <b id="sizeOut">5 MB</b></span>
+          <input type="range" id="sizeRange" min="0" max="1000" value="140" aria-label="Размер на файла" />
+        </label>
+        <div class="race" id="race"></div>
+        <label class="my-speed mono">Твоят интернет: <input type="number" id="mySpeed" min="1" max="10000" step="1" value="100" inputmode="numeric" aria-label="Твоята скорост в Mbit/s" /> Mbit/s <span class="speed-tip">(провери скоростта си с онлайн тест и я напиши тук)</span></label>
+        <button class="btn btn-orange" id="raceBtn" type="button">Пусни свалянето ▶</button>
+        <p class="speed-note mono">Скоростите са примерни средни стойности. Реалната скорост зависи от оператора, мястото и натоварването.</p>
+      </div>
+    </section>
+
+    <!-- ============ ПРОТОКОЛИ (игра) ============ -->
+    <section class="protocols section" id="protocols">
+      <div class="sec-head">
+        <p class="label mono">06 / Игра</p>
+        <h2 class="h2">Свържи <span class="hl">протокола</span> със задачата му</h2>
+        <p class="sec-copy">Протоколът е правило, по което устройствата си говорят. Хвани етикет и го пусни върху правилното описание. На телефон: докосни етикет, после описание.</p>
+      </div>
+      <div class="game">
+        <div class="game-bar mono"><span>Точки: <b id="gameScore">0</b> / 6</span><span>Опити: <b id="gameTries">0</b></span><button type="button" id="gameReset">Нова игра ↻</button></div>
+        <div class="chips" id="chips"></div>
+        <div class="slots" id="slots"></div>
+        <p class="game-msg" id="gameMsg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============ ИСТОРИЯ ============ -->
+    <section class="history section" id="history">
+      <div class="sec-head">
+        <p class="label mono">07 / История</p>
+        <h2 class="h2">От две букви до <span class="hl">6 милиарда души</span></h2>
+        <p class="sec-copy">Дръпни плъзгача или използвай стрелките, за да пътуваш във времето.</p>
+      </div>
+      <div class="time-machine">
+        <div class="year-display" aria-live="polite"><span id="yearBig">1969</span></div>
+        <div class="year-card" id="yearCard">
+          <p class="mono" id="yearDate"></p>
+          <h3 id="yearTitle"></h3>
+          <p id="yearText"></p>
+          <a class="src mono" id="yearSrc" target="_blank" rel="noopener"></a>
+        </div>
+        <div class="timeline">
+          <input type="range" id="yearRange" min="0" max="8" value="0" step="1" aria-label="Година" />
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="tm-nav"><button type="button" id="prevYear" aria-label="Предишно събитие">←</button><button type="button" id="nextYear" aria-label="Следващо събитие">→</button><button type="button" class="play" id="playYears" aria-pressed="false">▶ Пусни историята</button></div>
+      </div>
+    </section>
+
+    <!-- ============ СВЕТЪТ ОНЛАЙН ============ -->
+    <section class="world section" id="world">
+      <div class="world-grid">
+        <div>
+          <p class="label mono">08 / Светът онлайн през 2025</p>
+          <h2 class="h2">Трима от всеки четирима души са <span class="hl">онлайн</span></h2>
+          <p class="sec-copy">Всяка точка е 1% от хората на Земята. Задръж курсора или докосни точка.</p>
+          <div class="world-stats">
+            <p><b>6 млрд.</b><span>души използват интернет (74%)</span></p>
+            <p><b>2,2 млрд.</b><span>все още са офлайн</span></p>
+            <p><b>≈3 млрд.</b><span>абонамента за 5G</span></p>
+          </div>
+          <a class="src mono" href="https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-facts-and-figures.aspx" target="_blank" rel="noopener">Източник: ITU, Facts and Figures 2025</a>
+        </div>
+        <div class="dots-wrap">
+          <div class="dots" id="dots" aria-label="74 от 100 точки са оцветени: 74% от хората са онлайн" role="img"></div>
+          <p class="dot-tip mono" id="dotTip">74 онлайн · 26 офлайн</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ КОНТАКТ ============ -->
+    <section class="contact section" id="contact">
+      <div class="sec-head">
+        <p class="label mono">09 / Контакт</p>
+        <h2 class="h2">Изпрати ни <span class="hl">пакет</span></h2>
+        <p class="sec-copy">Въпрос, идея или открил си грешка? Пиши ни. Докато пишеш, ще видиш как съобщението ти се превръща в пакети данни.</p>
+      </div>
+      <div class="contact-grid">
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="cName">Име</label>
+            <input id="cName" name="name" type="text" autocomplete="name" placeholder="Как се казваш?" required minlength="2" maxlength="60" />
+            <p class="err" data-for="cName"></p>
+          </div>
+          <div class="field">
+            <label for="cEmail">Имейл</label>
+            <input id="cEmail" name="email" type="email" autocomplete="email" placeholder="ime@primer.bg" required />
+            <p class="err" data-for="cEmail"></p>
+          </div>
+          <fieldset class="field topics wide">
+            <legend>Тема</legend>
+            <label><input type="radio" name="topic" value="Въпрос" checked /><span>Въпрос</span></label>
+            <label><input type="radio" name="topic" value="Идея" /><span>Идея</span></label>
+            <label><input type="radio" name="topic" value="Грешка в сайта" /><span>Грешка в сайта</span></label>
+            <label><input type="radio" name="topic" value="Друго" /><span>Друго</span></label>
+          </fieldset>
+          <div class="field wide">
+            <label for="cMsg">Съобщение <span class="count mono" id="cCount">0 / 2000</span></label>
+            <textarea id="cMsg" name="message" rows="5" maxlength="2000" placeholder="Напиши съобщението си тук…" required minlength="10"></textarea>
+            <p class="err" data-for="cMsg"></p>
+          </div>
+          <button class="btn btn-orange send-btn" type="submit" id="sendBtn"><span>Изпрати пакета</span> <b aria-hidden="true">→</b></button>
+          <p class="form-note mono">Сайтът е учебен и няма собствен сървър, затова съобщението се изпраща през твоята имейл програма.</p>
+        </form>
+
+        <aside class="packet-view" aria-label="Как изглежда съобщението като пакет">
+          <div class="pv-head mono"><span class="pv-dot"></span> Пакет на живо</div>
+          <dl class="pv-rows mono">
+            <div><dt>От</dt><dd id="pvFrom">—</dd></div>
+            <div><dt>До</dt><dd id="pvTo"></dd></div>
+            <div><dt>Протокол</dt><dd>SMTP · имейл</dd></div>
+            <div><dt>Тема</dt><dd id="pvTopic">Въпрос</dd></div>
+            <div><dt>Символи</dt><dd id="pvChars">0</dd></div>
+            <div><dt>Размер</dt><dd id="pvBytes">0 байта</dd></div>
+          </dl>
+          <div class="pv-packets" id="pvPackets" aria-hidden="true"></div>
+          <p class="pv-note" id="pvNote">Всяка буква на кирилица заема 2 байта, а на латиница – 1. Дълъг текст се разделя на няколко пакета.</p>
+          <div class="pv-email">
+            <span class="mono">Или ни пиши директно:</span>
+            <button type="button" class="copy-btn mono" id="copyEmail"></button>
+          </div>
+        </aside>
+
+        <div class="sent" id="sent" hidden>
+          <div class="sent-track" aria-hidden="true"><i class="sent-pk"></i></div>
+          <p class="label mono">Пакетът е готов</p>
+          <h3>Благодарим, <span id="sentName"></span>.</h3>
+          <p>Отвори се имейл програмата ти с готово съобщение – натисни „Изпрати“ там. Ако не се отвори, копирай текста и го изпрати ръчно.</p>
+          <div class="sent-actions">
+            <a class="btn btn-orange" id="mailLink" href="#">Отвори пощата пак</a>
+            <button class="btn btn-ghost-ink" type="button" id="copyMsg">Копирай съобщението</button>
+            <button class="btn btn-ghost-ink" type="button" id="newMsg">Ново съобщение</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ФИНАЛ ============ -->
+    <section class="final" id="final">
+      <p class="label mono">Край на маршрута</p>
+      <h2 class="final-title">Ти също си <span class="hl">възел</span> в мрежата.</h2>
+      <p class="lede">Всеки път, когато отвориш сайт, изпращаш пакет по света. Сега знаеш какво става по пътя.</p>
+      <div class="final-actions">
+        <a class="btn btn-orange" href="#contact">Пиши ни →</a>
+        <a class="btn btn-ghost" href="#top">Обратно в началото ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>пакет · учебен проект за интернет базирани технологии · 2026</span>
+    <span>Адресите и IP-тата в примерите са измислени (запазени за документация).</span>
+  </footer>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
